@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dashboard Portfolio | SMK RPL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg1:#0a192f;
+      --bg2:#000000;
+      --accent:#00c3ff;
+      --accent-2:#0072ff;
+      --glass:rgba(255,255,255,.06);
+      --glass-2:rgba(255,255,255,.12);
+      --text:#e6f7ff;
+      --muted:#9bd4ff;
+      --ring:rgba(0,191,255,.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      color:var(--text);
+      background: radial-gradient(circle at 20% -10%, var(--bg1), var(--bg2) 70%);
+      overflow-x:hidden;
+    }
+
+    /* ===== Background Particles ===== */
+    .particle{
+      position:fixed; inset:auto auto -20px auto;
+      width:6px; height:6px; border-radius:50%;
+      background:rgba(0,191,255,.85);
+      box-shadow:0 0 16px rgba(0,191,255,.9), 0 0 36px rgba(0,191,255,.5);
+      animation:float linear infinite;
+      z-index:0; pointer-events:none;
+    }
+    @keyframes float{
+      from{ transform:translateY(0) translateX(0); opacity:1 }
+      to{ transform:translateY(-110vh) translateX(-20px); opacity:0 }
+    }
+
+    /* ===== Topbar ===== */
+    .topbar{
+      position:sticky; top:0; z-index:5;
+      display:flex; align-items:center; gap:14px;
+      padding:12px 20px;
+      backdrop-filter:saturate(140%) blur(14px);
+      background:linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.15));
+      border-bottom:1px solid rgba(0,191,255,.25);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700;
+      letter-spacing:.3px;
+    }
+    .brand .logo{
+      width:38px; height:38px; border-radius:10px;
+      background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2));
+      box-shadow:0 0 18px var(--ring), inset 0 0 10px rgba(255,255,255,.15);
+      position:relative; overflow:hidden;
+    }
+    .brand .logo:after{
+      content:""; position:absolute; inset:2px;
+      border-radius:8px; border:1px solid rgba(255,255,255,.15);
+    }
+    .brand span{color:var(--accent)}
+
+    .nav{
+      margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;
+    }
+
+    .nav {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap; /* tetap 1 baris */
+}
+
+/* Navbar links tetap kotak biru mahal */
+.nav a {
+  color: #e6f7ff;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 40px;
+  border-radius: 0; /* kotak sempurna */
+  border: 1px solid rgba(0, 191, 255, 0.6);
+  background: linear-gradient(145deg, #09284e, #00c3ff);
+  box-shadow: 0 0 10px rgba(0, 195, 255, 0.6);
+
+  transition: 0.25s ease;
+}
+
+.nav a:hover {
+  background: linear-gradient(145deg, #00c3ff, #0072ff);
+  box-shadow: 0 8px 20px rgba(0, 191, 255, 0.8), 0 0 15px rgba(0, 195, 255, 0.6);
+}
+
+
+
+.cta {
+  margin-left: -5px; /* geser sedikit ke kiri */
+  width: 80px;
+  height: 40px;
+  border-radius: 0;
+  font-weight: 600;
+  color: #e6f7ff;
+  border: 1px solid rgba(0, 191, 255, 0.6);
+  background: linear-gradient(145deg, #09284e, #00c3ff);
+  box-shadow: 0 0 10px rgba(0, 195, 255, 0.6);
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.cta:hover {
+  background: linear-gradient(145deg, #00c3ff, #0072ff);
+  box-shadow: 0 8px 20px rgba(0, 191, 255, 0.8), 0 0 15px rgba(0, 195, 255, 0.6);
+}
+
+
+
+
+    /* ===== Layout ===== */
+    .container{ width:min(1200px,90%); margin:28px auto; position:relative; z-index:1 }
+    section{ margin:28px 0 }
+    .grid{
+      display:grid; gap:24px;
+      grid-template-columns:repeat(12,1fr);
+    }
+
+    /* ===== Glass Cards ===== */
+    .card{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 40px rgba(0,191,255,.12);
+      overflow:hidden; position:relative; isolation:isolate;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-120px -120px auto auto; width:240px; height:240px;
+      background: radial-gradient(circle, rgba(0,195,255,.25), transparent 60%);
+      filter:blur(18px); z-index:-1;
+      transform:translateY(-20px);
+    }
+    .card-header{
+      display:flex; align-items:center; gap:12px; padding:18px 20px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), transparent);
+    }
+    .chip{
+      width:38px; height:38px; border-radius:10px; flex:0 0 auto;
+      background:radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2));
+      box-shadow:0 0 14px var(--ring), inset 0 0 10px rgba(255,255,255,.1);
+    }
+    .card-title{ margin:0; font-size:18px; letter-spacing:.3px; color:var(--muted) }
+    .card-body{ padding:20px }
+
+
+    .social-tag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;       /* diperbesar sedikit biar lebih proporsional */
+  height:40px;
+  border-radius:50%;
+  background: linear-gradient(145deg, #09284e, #00c3ff);
+  color:white;
+  text-decoration:none;
+  font-size:18px;
+  box-shadow:0 0 12px rgba(0,195,255,0.6);
+  transition:0.25s ease;
+  margin-right:20px; /* jeda antar icon */
+}
+
+.social-tag:last-child{
+  margin-right:0; /* hilangkan margin di icon terakhir */
+}
+
+.social-tag:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 18px rgba(0,195,255,0.8);
+}
+
+.social-tag img {
+  width: 24px;       /* ukuran ikon di dalam bulatan */
+  height: 24px;
+  object-fit: contain;
+}
+
+    /* ===== Hero/Profile ===== */
+    .hero{
+      grid-column:1 / -1;
+      display:grid; grid-template-columns: 1.2fr 2fr; gap:24px; align-items:stretch;
+    }
+    .portrait{
+      position:relative; display:flex; align-items:center; justify-content:center;
+      padding:22px;
+    }
+    .portrait .frame{
+      width:210px; height:210px; border-radius:22px; overflow:hidden; position:relative;
+      box-shadow:0 20px 50px rgba(0,0,0,.5), 0 0 40px rgba(0,191,255,.18);
+      transform:perspective(900px) rotateY(-8deg) rotateX(3deg);
+      transition:transform .6s ease;
+    }
+    .portrait .frame img{
+      width:100%; height:100%; object-fit:cover;
+      filter:saturate(1.05) contrast(1.02);
+    }
+    .portrait .ring{
+      position:absolute; inset:auto; width:260px; height:260px; border-radius:30px;
+      border:2px solid rgba(0,191,255,.35);
+      box-shadow:0 0 40px rgba(0,191,255,.3);
+      animation:orbit 8s ease-in-out infinite alternate;
+    }
+    @keyframes orbit{
+      from{ transform:rotate(0deg) translateY(0) }
+      to{ transform:rotate(6deg) translateY(-6px) }
+    }
+    .portrait:hover .frame{ transform:perspective(900px) rotateY(-2deg) rotateX(1deg) }
+
+    .intro{
+      display:flex; flex-direction:column; justify-content:center; gap:10px; padding:10px 22px 22px;
+    }
+    .intro h2{ margin:0; font-size:28px; color:#e9fbff }
+    .intro .role{ color:var(--muted) }
+    .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+    .tag{
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(0,191,255,.25); color:var(--text);
+      background:rgba(255,255,255,.04)
+    }
+
+    /* ===== Columns ===== */
+    .col-4{ grid-column: span 4 }
+    .col-6{ grid-column: span 6 }
+    .col-8{ grid-column: span 8 }
+    .col-12{ grid-column: span 12 }
+
+    /* ===== Lists & Timelines ===== */
+    .list{ display:grid; gap:14px }
+    .item{
+      display:grid; gap:8px; padding:12px 14px; border-radius:12px;
+      background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+      transition:.25s ease;
+    }
+    .item:hover{ transform:translateY(-2px); background:rgba(255,255,255,.07) }
+    .item .title{ font-weight:600; color:#bfeaff }
+    .item .meta{ font-size:12px; color:var(--muted) }
+
+    .skills{ display:flex; flex-wrap:wrap; gap:10px }
+    .skill{
+      padding:10px 12px; border-radius:12px;
+      background:rgba(255,255,255,.05); border:1px solid rgba(0,191,255,.22);
+      box-shadow: inset 0 0 10px rgba(255,255,255,.02);
+      font-weight:600; font-size:13px;
+    }
+
+   
+
+    /* ===== Footer ===== */
+    footer{
+      text-align:center; padding:26px 12px; margin-top:24px;
+      color:var(--muted);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 920px){
+      .hero{ grid-template-columns:1fr; }
+      .portrait{ order:1 } .intro{ order:2 }
+    }
+    @media (max-width: 680px){
+      .nav{ display:none }
+      .container{ width:92% }
+    }
+
+    /* ===== Dokumentasi PKL ===== */
+.dokumentasi .gallery {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.dokumentasi .gallery img {
+  width: 200px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.dokumentasi .gallery img:hover {
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== Random Particles ===== -->
+  <script>
+    (function spawnParticles(){
+      const count = 28;
+      for(let i=0;i<count;i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = (Math.random()*100)+'%';
+        p.style.animationDuration = (6 + Math.random()*6) + 's';
+        p.style.animationDelay = (-Math.random()*6) + 's';
+        document.body.appendChild(p);
+      }
+    })();
+  </script>
+
+  <!-- ===== Topbar ===== -->
+  <div class="topbar">
+    <div class="brand">
+        <div class="logo">
+            <img src="logoAH.png" alt="Foto Profil" style="width:45px; height:auto;">
+        </div>      
+      <div>Portfolio <span>IT</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#profil">Profil</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#organisasi">Organisasi</a>
+      <a href="#pkl">PKL</a>
+      <a href="#project">Project</a>
+      <a href="#skill">Skill</a>
+    </nav>
+    <button class="cta" onclick="location.href='logout.html'">Logout</button>
+  </div>
+
+  <main class="container">
+
+    <!-- ===== Hero / Profil ===== -->
+    <section id="profil" class="grid hero">
+      <div class="card portrait">
+        <div class="frame">
+          <!-- Gambar profil (boleh ganti ke foto diri) -->
+          <img src="Foto Diri Sendiri.png" alt="Foto Profil" />
+        </div>
+        <div class="ring"></div>
+      </div>
+      
+      <div class="card intro">
+        <div class="card-header">
+          <div class="chip"></div>
+          <h3 class="card-title">Profil Singkat</h3>
+        </div>
+        <div class="card-body">
+          <h2>Anjely Raysya Callaluna Hanum</h2>
+          <div class="role">Lulusan SMK RPL • Full-Stack Developer</div>
+          <p style="margin:.4rem 0 0">
+            Menguasai pengembangan aplikasi web Full-Stack dengan Laravel, berpengalaman dalam perancangan, implementasi, dan pengelolaan database, serta menciptakan UI/UX yang intuitif dan responsif. Siap memberikan kontribusi maksimal sebagai Staff Full-Stack Developer.
+            </p>                 
+          <div class="tags">
+            <a href="https://wa.me/085888761597" target="_blank" class="social-tag">
+              <img src="whatsapp.png" alt="WhatsApp">
+            </a>
+            <a href="https://www.instagram.com/raysyahanum_20" target="_blank" class="social-tag">
+              <img src="instagram.png" alt="Instagram">
+            </a>
+            <a href="https://www.linkedin.com/in/anjely-hanum" target="_blank" class="social-tag">
+              <img src="linkedin.png" alt="LinkedIn">
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&to=anjelyhanum@gmail.com" target="_blank" class="social-tag">
+                <img src="email.png" alt="Email">
+              </a>              
+            <a href="https://github.com/anjelyraysya" target="_blank" class="social-tag">
+              <img src="github.png" alt="GitHub">
+            </a>
+          </div>          
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pendidikan & Organisasi ===== -->
+    <section class="grid">
+      <div id="pendidikan" class="card col-6">
+        <div class="card-header">
+          <div class="chip"></div>
+          <h3 class="card-title">Pendidikan</h3>
+        </div>
+        <div class="card-body">
+          <div class="list">
+            <div class="item">
+
+        <div style="background: linear-gradient(135deg, #09284e, #00c3ff); 
+            padding: 15px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.7); 
+            color: white; 
+            font-size: 18px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center;">
+
+  <div style="width:50px; height:50px; 
+              border-radius:50%; 
+              background: radial-gradient(circle at center, #0a1d5e, #001133); 
+              box-shadow: 0 0 15px rgba(22, 22, 252, 0.8), 
+                          0 0 30px rgba(0, 0, 128, 0.6); 
+              display:flex; 
+              justify-content:center; 
+              align-items:center; 
+              margin-right:10px;">
+    <img src="logosekolah.png" 
+         alt="Logo SMK Negeri 8 Jakarta" 
+         style="width:35px; height:auto; border-radius:50%;">
+  </div>
+
+  SMK Negeri 1 Kota Bekasi — Rekayasa Perangkat Lunak
+</div>
+
+              <div class="meta">2022 – 2025 •  Fokus: Full-Stack Web Development, Basis Data, OOP, Rancangan Software, UI/UX, Game Development, Version Control, Software Design & Modeling, Software Tools & Office, Data Science</div>
+              <div>
+                Aktivitas: Mengimplementasikan konsep Full-Stack Web Development dengan Laravel, merancang dan mengelola basis data, menerapkan prinsip OOP, menyusun rancangan perangkat lunak, merancang antarmuka UI/UX yang intuitif, mengeksplorasi pengembangan game, menggunakan version control untuk kolaborasi, melakukan pemodelan software, memanfaatkan software tools dan aplikasi office untuk produktivitas, serta melakukan analisis data dan eksperimen Data Science.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div id="organisasi" class="card col-6">
+        <div class="card-header">
+          <div class="chip"></div>
+          <h3 class="card-title">Pengalaman Organisasi</h3>
+        </div>
+        <div class="card-body">
+          <div class="list">
+            <div class="item">
+                <div style="background: linear-gradient(135deg, #09284e, #00c3ff); 
+                padding: 15px; 
+                border-radius: 10px; 
+                box-shadow: 0 0 15px rgba(0, 123, 255, 0.7); 
+                color: white; 
+                font-size: 18px; 
+                font-weight: bold; 
+                display: flex; 
+                align-items: center;">
+    
+      <div style="width:50px; height:50px; 
+                  border-radius:50%; 
+                  background: radial-gradient(circle at center, #0a1d5e, #001133); 
+                  box-shadow: 0 0 15px rgba(22, 22, 252, 0.8), 
+                              0 0 30px rgba(0, 0, 128, 0.6); 
+                  display:flex; 
+                  justify-content:center; 
+                  align-items:center; 
+                  margin-right:10px;">
+        <img src="ops.png" 
+             alt="Logo Organisasi perpustakaan Sekolah" 
+             style="width:50px; height:auto; border-radius:50%;">
+      </div>
+    
+      OPS — Divisi Pembukuan
+    </div>
+    
+                  <div class="meta">20 Agustus 2022-12 Februari 2024</div>
+                  <div>
+                    Mengelola pencatatan, validasi, dan pengorganisasian koleksi perpustakaan secara menyeluruh, termasuk pengkategorian dan pemeliharaan data, sambil meningkatkan efisiensi operasional, akurasi informasi, dan koordinasi tim lintas fungsi.
+                  </div>
+            <div class="item">
+
+    <div style="background: linear-gradient(135deg, #09284e, #00c3ff); 
+            padding: 15px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.7); 
+            color: white; 
+            font-size: 18px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center;">
+
+  <div style="width:50px; height:50px; 
+              border-radius:50%; 
+              background: radial-gradient(circle at center, #0a1d5e, #001133); 
+              box-shadow: 0 0 15px rgba(22, 22, 252, 0.8), 
+                          0 0 30px rgba(0, 0, 128, 0.6); 
+              display:flex; 
+              justify-content:center; 
+              align-items:center; 
+              margin-right:10px;">
+    <img src="panitiabulanbahasa.png" 
+         alt="Logo SMK Negeri 8 Jakarta" 
+         style="width:35px; height:auto; border-radius:50%;">
+  </div>
+
+  Panitia Sandya Buddhayah [Bulan Bahasa]
+</div>
+
+              <div class="meta">27 Oktober 2023</div>
+              <div>
+                Mengelola komunikasi dan kolaborasi dengan pihak eksternal untuk mencapai target dukungan, sekaligus melatih keterampilan manajemen proyek dan teamwork.
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PKL / Magang & Skills ===== -->
+    <section class="grid">
+      <div id="pkl" class="card col-8">
+        <div class="card-header">
+          <div class="chip"></div>
+          <h3 class="card-title">PKL / Magang</h3>
+        </div>
+        <div class="card-body">
+          <div class="list">
+            <div class="item">
+             
+                <div class="title" style="display: flex; align-items: center;">
+                    <!-- Lingkaran bercahaya -->
+                    <div style="width:55px; height:55px; 
+                                border-radius:50%; 
+                                background: radial-gradient(circle at center, #0a1d5e, #001133); 
+              box-shadow: 0 0 15px rgba(22, 22, 252, 0.8), 
+                          0 0 30px rgba(0, 0, 128, 0.6); 
+                                display:flex; 
+                                justify-content:center; 
+                                align-items:center;">
+                      <img src="logogrootech.png" alt="Logo Tempat PKL" 
+                           style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                    </div>
+                  
+                    <!-- Tulisan -->
+                    <span style="margin-left: 10px;">
+                      PT. Kamiko Cipta Solusi — Full Stack Web Developer (Laravel)
+                    </span>
+                  </div>
+                  
+              <div class="meta">September 2024 – Maret 2025</div>
+              <ul style="margin:0 0 0 18px">
+                <li>Berkontribusi dalam 4 project (1 individu, 2 kolaborasi dengan karyawan, 1 lanjutan perusahaan).</li>
+                <li>Menggunakan Laravel untuk integrasi API, pengelolaan database (MySQL & PostgreSQL), serta akses remote SSH.</li>
+                <li>Mengembangkan project fullstack menggunakan CodeIgniter 3, dengan pengalaman menangani sistem multipage berisi banyak konten dan single-page application untuk efisiensi.</li>
+                <li>Menangani setup template serta pengembangan front-end, dan back-end.</li>
+                <li>Berkolaborasi dengan karyawan perusahaan menggunakan Git.</li>
+              </ul>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #113d65, #0c151f); 
+            padding: 25px; 
+            border-radius: 15px; 
+            box-shadow: 0 0 25px rgba(0, 150, 255, 0.8), 
+                        0 0 50px rgba(101, 162, 252, 0.6); 
+            margin-top:20px;">
+
+  <!-- Judul -->
+  <div style="background: linear-gradient(135deg, #09284e, #00c3ff); 
+              padding: 15px; 
+              border-radius: 10px; 
+              box-shadow: 0 0 15px rgba(0, 123, 255, 0.7); 
+              color: white; 
+              font-size: 18px; 
+              font-weight: bold; 
+              display: flex; 
+              align-items: center; 
+              margin-bottom:20px;">
+
+    <div style="width:50px; height:50px; 
+                border-radius:50%; 
+                background: radial-gradient(circle at center, #0a1d5e, #001133); 
+                box-shadow: 0 0 15px rgba(22, 22, 252, 0.8), 
+                            0 0 30px rgba(128, 128, 0, 0.6); 
+                display:flex; 
+                justify-content:center; 
+                align-items:center; 
+                margin-right:10px;">
+      <img src="logopkl.png" 
+           alt="Logo SMK Negeri 8 Jakarta" 
+           style="width:35px; height:auto; border-radius:50%;">
+    </div>
+
+    Dokumentasi PKL
+  </div>
+
+  <!-- Galeri Gambar -->
+  <div class="gallery" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; justify-items:center;">
+
+    <!-- Foto 1 -->
+    <div style="background:#91ddf7; padding:10px; border-radius:12px; width:220px; 
+                box-shadow:0 0 18px rgba(0, 98, 245, 0.2);">
+      <div style="width:200px; height:285px; overflow:hidden; border-radius:12px; 
+                  box-shadow:0 0 18px rgba(0, 80, 200, 0.6), 
+                             0 0 28px rgba(0, 30, 120, 0.5); margin:auto;">
+        <img src="dirisendiridikantor.png" alt="Dokumentasi 1" 
+             style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- Foto 2 -->
+    <div style="background:#91ddf7; padding:10px; border-radius:12px; width:220px; 
+                box-shadow:0 0 18px rgba(0, 80, 200, 0.2);">
+      <div style="width:200px; height:285px; overflow:hidden; border-radius:12px; 
+                  box-shadow:0 0 18px rgba(0, 80, 200, 0.6), 
+                             0 0 28px rgba(0, 30, 120, 0.5); margin:auto;">
+        <img src="tempatpkl.png" alt="Dokumentasi 2" 
+             style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- Foto 3 -->
+    <div style="background:#91ddf7; padding:10px; border-radius:12px; width:220px; 
+                box-shadow:0 0 18px rgba(0, 80, 200, 0.2);">
+      <div style="width:200px; height:285px; overflow:hidden; border-radius:12px; 
+                  box-shadow:0 0 18px rgba(0, 80, 200, 0.6), 
+                             0 0 28px rgba(0, 30, 120, 0.5); margin:auto;">
+        <img src="ngerjainproject.png" alt="Dokumentasi 3" 
+             style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- Foto 4 -->
+    <div style="background:#91ddf7; padding:10px; border-radius:12px; width:220px; 
+                box-shadow:0 0 18px rgba(0, 80, 200, 0.2);">
+      <div style="width:200px; height:285px; overflow:hidden; border-radius:12px; 
+                  box-shadow:0 0 18px rgba(0, 80, 200, 0.6), 
+                             0 0 28px rgba(0, 30, 120, 0.5); margin:auto;">
+        <img src="fotobarengpembimbing.png" alt="Dokumentasi 4" 
+             style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- Foto 5 -->
+    <div style="background:#91ddf7; padding:10px; border-radius:12px; width:220px; 
+                box-shadow:0 0 18px rgba(0, 80, 200, 0.2);">
+      <div style="width:200px; height:285px; overflow:hidden; border-radius:12px; 
+                  box-shadow:0 0 18px rgba(0, 80, 200, 0.6), 
+                             0 0 28px rgba(0, 30, 120, 0.5); margin:auto;">
+        <img src="buktifokusproject.png" alt="Dokumentasi 5" 
+             style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- Foto 6 -->
+    <div style="background:#91ddf7; padding:10px; border-radius:12px; width:220px; 
+                box-shadow:0 0 18px rgba(0, 80, 200, 0.2);">
+      <div style="width:200px; height:285px; overflow:hidden; border-radius:12px; 
+                  box-shadow:0 0 18px rgba(0, 80, 200, 0.6), 
+                             0 0 28px rgba(0, 30, 120, 0.5); margin:auto;">
+        <img src="hasilproject.png" alt="Dokumentasi 6" 
+             style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+   <!-- Respon Pembimbing Perusahaan -->
+<div style="
+margin-top:20px;
+background: linear-gradient(135deg, #113d65, #0c151f); 
+border-radius: 14px;
+padding: 20px;
+box-shadow: 0 0 25px rgba(0,150,255,0.55), 0 0 55px rgba(0,80,200,0.45);
+color: #e9f3ff;
+font-family: 'Segoe UI', sans-serif;
+">
+
+<!-- Header -->
+<div style="
+  display:flex; align-items:center; gap:12px;
+  background: linear-gradient(135deg, #09284e, #00c3ff);
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(0,123,255,0.7);
+  font-size: 17px;
+  font-weight: bold;
+">
+  <div style="
+    width:48px; height:48px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 40% 40%, #1c67ff, #001133 60%);
+    box-shadow: 0 0 15px rgba(22, 22, 252, 0.85), 0 0 28px rgba(0, 40, 180, 0.55);
+  ">
+    <span style="font-size:22px; color:#ffffff;">💬</span>
+  </div>
+  Respon Pembimbing Perusahaan
+</div>
+
+<!-- Isi -->
+<div style="
+  margin-top:15px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(111,193,255,0.3);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: inset 0 0 15px rgba(0,150,255,0.3);
+  line-height: 1.65;
+  font-size: 15.5px;
+">
+  <p style="margin:0 0 12px 0;">
+    <b>Pembimbing :</b> Walaikumsalam anjely, saya sudah cek hasil nya. Good job 👍👍👍 dan mungkin anjely bisa bantu temennya ya atau bisa sampein ke temennya yg masih error untuk diskusi di grup saja.
+  </p>
+</div>
+</div>
+
+
+
+
+
+  </div>
+  
+
+
+  
+          </div>
+        </div>
+      </div>
+
+      <div id="skill" class="card col-4">
+        <div class="card-header">
+          <div class="chip"></div>
+          <h3 class="card-title">Skill</h3>
+        </div>
+        
+        <div class="card-body">
+          <div class="skills">
+      
+            <!-- Frontend -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                         Frontend
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">HTML</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">CSS</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">JavaScript</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Bootstrap</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">React.js</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">React Native</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">AngularJS</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">AngularJS</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">jQuery</span>
+
+      
+            <!-- UI/UX Design -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                         UI/UX Design
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">UI/UX</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Figma</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Desain Interface</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Prototyping</span>
+
+      
+            <!-- Backend -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                        Backend
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">PHP</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Laravel</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Node.js</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">REST API</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">JSON</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">AJAX</span>
+
+      
+            <!-- Database -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                        Database
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">MySQL</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">PostgreSQL</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">SQL Server</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">CRUD</span>
+
+      
+            <!-- Version Control -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                          Version Control
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Git & GitHub</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Branching</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Merging</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Pull</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Push</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Remote SSH</span>
+
+      
+            <!-- Cloud & Deployment -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                        Cloud & Deployment
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">AWS (Amazon Web Services)</span>
+
+      
+            <!-- Game Development -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                         Game Development
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Game 2D</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Game 3D</span>
+
+      
+            <!-- Libraries/Plugins -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                        Libraries / Plugins
+            </h5>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">DataTables</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Select2</span>
+
+      
+            <!-- Fitur Web/Blog -->
+            <h5 style="margin-top:15px; font-weight:bold; 
+                       background: linear-gradient(135deg, #0a1d5e, #001133); 
+                       color: white; 
+                       padding: 6px 10px; 
+                       border-radius: 8px; 
+                       box-shadow: 0 0 12px rgba(0, 51, 153, 0.8), 0 0 20px rgba(0, 0, 80, 0.6);">
+                         Fitur Web/Blog
+            </h5>
+            <span class="skill" style="display:inline-block; margin:17px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Sistem Login/Logout</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Postingan/Artikel</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Komentar</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Kategori</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Tag</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Pencarian</span>
+            <span class="skill" style="display:inline-block; margin:5px 5px 5px 0; padding:6px 12px; font-weight:bold; font-size:14px; color:white; background: linear-gradient(135deg, #09284e, #00c3ff);  border-radius:20px; box-shadow: 0 0 10px rgba(111,193,255,0.7), 0 0 20px rgba(0,195,255,0.5); transition: transform 0.3s, box-shadow 0.3s;">Notifikasi</span>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+
+    <section id="project" style="padding:45px; margin-top:20px; background: linear-gradient(135deg, #113d65, #0c151f); border-radius:15px; box-shadow: 0 0 25px rgba(0, 150, 255, 0.8), 0 0 50px rgba(101, 162, 252, 0.6);">
+
+        <!-- Judul Section -->
+        <div style="background: linear-gradient(135deg, #09284e, #00c3ff); padding:15px; border-radius:10px; box-shadow:0 0 15px rgba(0,123,255,0.7); color:white; font-size:20px; font-weight:bold; display:flex; align-items:center; margin-bottom:25px;">
+          <div style="width:50px; height:50px; border-radius:50%; background: radial-gradient(circle at center, #0a1d5e, #001133); display:flex; justify-content:center; align-items:center; margin-right:10px; box-shadow:0 0 15px rgba(22,22,252,0.8), 0 0 30px rgba(128,128,0,0.6);">
+            <img src="project.png" alt="Logo" style="width:35px; height:auto; border-radius:50%;">
+          </div>
+          Project
+        </div>
+      
+        <!-- Container Proyek -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;">
+      
+          <!-- Project 1 -->
+          <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+                Aplikasi Kalkulator Multifungsi
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Menghitung berbagai transaksi dan data secara cepat, akurat, dan efisien dengan antarmuka interaktif berwarna ungu yang elegan, kreatif, dan profesional.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:10px;">
+              <img src="kalkulatorsederhana.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+                30 November 2022
+            </span>
+          </div>
+
+
+           <!-- Project 2 -->
+           <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Game Alice 3D [Sekolah Alice: Petualangan Dua Sahabat]
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Game 3D interaktif berbasis Alice yang edukatif, menghadirkan eksplorasi dunia berwarna, interaksi karakter, dan tantangan kreatif untuk melatih kreativitas dan berpikir kritis.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:10px;">
+              <img src="game3d.png" alt="Dokumentasi 1" style="width:110%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              19 - 20 Januari 2023
+            </span>
+          </div>
+
+
+           <!-- Project 3 -->
+           <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Game Greenfoot 2D [Lompatan Luminescent: Kumbang dan Katak]
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Game interaktif Greenfoot dengan 3 level menantang, rintangan seru, misi menarik, dan efek suara imersif untuk pengalaman bermain yang tak terlupakan.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="game2d1.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="game2d2.png" alt="Dokumentasi 2" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="game2d3.png" alt="Dokumentasi 3" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              1 Februari 2023
+            </span>
+          </div>
+      
+
+
+          <!-- Project 4 -->
+          <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Website Penjualan
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Aplikasi web ini dibangun dengan Laravel, menghadirkan antarmuka intuitif untuk pengelolaan penjualan dan laporan secara cepat, akurat, dan efisien, mendukung produktivitas bisnis secara profesional.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="penjualan1.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="penjualan2.png" alt="Dokumentasi 2" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              18 Februari 2023
+            </span>
+          </div>
+
+
+          <!-- Project 5 -->
+          <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Game Scracth 2D [Tikus vs. Kucing: Pertarungan Makanan]
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Game 2D interaktif berbasis Scratch dengan tantangan kreatif yang melatih berpikir strategis, dikemas dalam grafis cerah dan desain menarik.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="gamescracth.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              22 Juni 2023
+            </span>
+          </div>
+
+
+           <!-- Project 6 -->
+           <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Aplikasi Kalkulator Perencanaan Perjalanan
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Aplikasi pintar untuk menghitung waktu tempuh secara cepat dan tepat. Dengan desain elegan dan mudah digunakan, kalkulator ini mendukung pengguna merencanakan perjalanan secara efisien.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="kalkulator2.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              12 Oktober 2023
+            </span>
+          </div>
+
+
+           <!-- Project 7 -->
+           <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Undangan digital Tasyakuran Aqiqah
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Undangan digital aqiqah dengan desain elegan dan penuh makna, dirancang untuk memberikan pengalaman terbaik bagi tamu sekaligus membantu merencanakan momen berharga dengan lebih indah dan berkesan.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="undanganaqiqah1.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="undanganaqiqah2.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="undanganaqiqah3.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="undanganaqiqah4.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="undanganaqiqah5.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="undanganaqiqah6.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="undanganaqiqah7.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              7 Mei - 18 Mei 2024
+            </span>
+          </div>
+
+
+           <!-- Project 8 -->
+           <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Website Restoran Rumah Makan
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Lebih dari sekadar website, aplikasi ini menjadi pintu masuk pengalaman kuliner yang memudahkan pelanggan menikmati layanan dengan cepat, mudah, dan menyenangkan.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="restoran1.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran2.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran3.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran4.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran5.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran6.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran7.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran8.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+              <img src="restoran9.png" alt="Dokumentasi 1" style="width:100%; height:150px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              25 Juli - 7 Agustus 2024
+            </span>
+          </div>
+
+
+           <!-- Project 9 -->
+           <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+            <!-- Judul & Deskripsi -->
+            <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+              Website Manajemen Pembelian & Persediaan
+              <div style="font-size:14px; font-weight:normal; margin-top:5px;">Website berbasis Laravel dengan template AdminLTE ini dirancang untuk memaksimalkan efisiensi pengelolaan pembelian dan persediaan, menghadirkan sistem yang akurat, profesional, dan mudah digunakan.</div>
+            </div>
+      
+            <!-- Galeri Gambar -->
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+              <img src="order1.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order16.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order5.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order6.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order7.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order8.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order9.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order10.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order11.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order12.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order13.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order14.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              <img src="order15.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+            </div>            
+      
+            <!-- Tag / Tech -->
+            <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+              30 September - 14 Oktober 2024
+            </span>
+          </div>
+
+
+            <!-- Project 10 -->
+            <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+              <!-- Judul & Deskripsi -->
+              <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+                Website CP-Grootech
+                <div style="font-size:14px; font-weight:normal; margin-top:5px;">Dibangun dengan Laravel dengan template Bootsland, website ini menyajikan sistem pengelolaan operasional yang canggih, terstruktur, dan andal, meningkatkan produktivitas dan akurasi setiap proses bisnis.</div>
+              </div>
+        
+              <!-- Galeri Gambar -->
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+                <img src="kamiko1.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko2.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko3.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko4.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko5.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko6.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko7.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko8.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko9.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="kamiko10.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              </div>            
+        
+              <!-- Tag / Tech -->
+              <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+                15 Oktober - 15 November 2024
+              </span>
+            </div>
+
+
+              <!-- Project 11 -->
+              <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+                <!-- Judul & Deskripsi -->
+                <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+                  Website IMC Grootech
+                  <div style="font-size:14px; font-weight:normal; margin-top:5px;">Dibangun dengan Laravel dan template Bootslander, platform ini menyatukan alur operasional secara terpadu, gesit, dan presisi, memberdayakan tim untuk bekerja lebih cerdas, mempercepat pengambilan keputusan, dan mengoptimalkan setiap proses bisnis dengan elegan.</div>
+                </div>
+          
+                <!-- Galeri Gambar -->
+                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+                  <img src="imc1.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                  <img src="imc2.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                </div>            
+          
+                <!-- Tag / Tech -->
+                <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+                  16 November 2024
+                </span>
+              </div>
+  
+
+               <!-- Project 12 -->
+            <div style="background:#0d2545; border-radius:15px; box-shadow:0 0 20px rgba(0,123,255,0.4); overflow:hidden; display:flex; flex-direction:column;">
+            
+              <!-- Judul & Deskripsi -->
+              <div style="background:#0c5eff; padding:12px; text-align:center; color:white; font-weight:bold; font-size:18px; box-shadow:0 0 15px rgba(0,195,255,0.7);">
+                Website CP-JPA
+                <div style="font-size:14px; font-weight:normal; margin-top:5px;">Dibangun dengan Laravel menggunakan template Techxen, platform ini menyatukan alur operasional menjadi sistem yang terintegrasi, akurat, dan transformatif, memaksimalkan produktivitas dan menghadirkan pengalaman manajemen yang canggih dan berdampak nyata.</div>
+              </div>
+        
+              <!-- Galeri Gambar -->
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px; padding:10px;">
+                <img src="jpao1.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao2.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao3.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao4.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao5.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao6.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao7.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao8.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao9.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao10.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao11.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao12.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao13.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+                <img src="jpao14.png" alt="Dokumentasi 1" style="width:100%; height:110px; object-fit:cover; border-radius:10px;">
+              </div>            
+        
+              <!-- Tag / Tech -->
+              <span style="display:block; text-align:center; margin:10px auto; background:#00c3ff; padding:5px 12px; border-radius:12px; font-weight:bold; color:#0c151f; width:max-content;">
+                16 November - 15 Februari 2025
+              </span>
+            </div>
+           
+      
+          
+
+          
+      
+        </div>
+      </section>
+      
+      
+
+  </main>
+
+  <footer>
+    © 2025 Portfolio IT — Anjely Hanum • Desain tema neon biru/glassmorphism
+  </footer>
+
+  <script>
+    // Smooth scroll untuk anchor nav
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #0a192f, #000000 85%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Partikel glowing */
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0, 191, 255, 0.9);
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.6);
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Container Logout */
+    .logout-container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 50px 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(25px);
+      box-shadow: 0 0 30px rgba(0, 191, 255, 0.4), 0 0 60px rgba(0, 191, 255, 0.2);
+      width: 320px;
+      text-align: center;
+      z-index: 2;
+      border: 2px solid rgba(0, 191, 255, 0.5);
+      animation: pulseCard 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseCard {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,191,255,0.5), 0 0 60px rgba(0,191,255,0.3); }
+      50% { box-shadow: 0 0 60px rgba(0,191,255,0.9), 0 0 120px rgba(0,191,255,0.6); }
+    }
+
+    .logout-container h1 {
+      color: #00c3ff;
+      font-size: 28px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #00c3ff, 0 0 20px #00c3ff;
+    }
+
+    .logout-container p {
+      color: #b0d8ff;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 0 20px #00c3ff, 0 0 40px #0072ff;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      box-shadow: 0 0 30px #00c3ff, 0 0 60px #0072ff;
+    }
+
+    /* Overlay Popup */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 5;
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,191,255,0.4), 0 0 50px rgba(0,191,255,0.2);
+      text-align: center;
+      border: 2px solid rgba(0,191,255,0.4);
+      z-index: 10;
+      transition: 0.3s ease;
+    }
+
+    .popup.show {
+      display: block;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h2 {
+      color: #00c3ff;
+      margin-bottom: 15px;
+      text-shadow: 0 0 8px #00c3ff;
+    }
+
+    .popup p {
+      color: #e0f7ff;
+      margin-bottom: 25px;
+    }
+
+    .popup button {
+      margin: 5px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .popup .confirm {
+      background: linear-gradient(135deg, #ff4b5c, #ff0000);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255,0,0,0.5);
+    }
+
+    .popup .confirm:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255,0,0,0.7);
+    }
+
+    .popup .cancel {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0,191,255,0.5);
+    }
+
+    .popup .cancel:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0,191,255,0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Partikel -->
+  <script>
+    for (let i = 0; i < 25; i++) {
+      let particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.animationDuration = (6 + Math.random() * 5) + "s";
+      document.body.appendChild(particle);
+    }
+  </script>
+
+  <!-- Box Logout -->
+  <div class="logout-container">
+    <h1>Logout</h1>
+    <p>Apakah Anda yakin ingin keluar dari akun?</p>
+    <button class="btn-logout" id="logoutButton">Logout</button>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Popup Konfirmasi -->
+  <div class="popup" id="popup">
+    <h2>Konfirmasi Logout</h2>
+    <p>Anda yakin ingin logout dari akun ini?</p>
+    <button class="confirm" id="confirmLogout">Ya, Logout</button>
+    <button class="cancel" id="cancelLogout">Batal</button>
+  </div>
+
+  <script>
+    const popup = document.getElementById("popup");
+    const overlay = document.getElementById("overlay");
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      popup.classList.add("show");
+      overlay.style.display = "block";
+    });
+
+    document.getElementById("cancelLogout").addEventListener("click", () => {
+      popup.classList.remove("show");
+      overlay.style.display = "none";
+    });
+
+    document.getElementById("confirmLogout").addEventListener("click", () => {
+      alert("✅ Anda telah berhasil logout.");
+      window.location.href = "login.html"; // kembali ke halaman login
+    });
+  </script>
+</body>
+</html>
